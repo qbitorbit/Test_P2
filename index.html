@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI Models - From Basics to SOTA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<script src="deck-stage.js"></script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<section class="slide gridded hero-slide" data-label="Title">
+  <div class="eyebrow"><span class="dot"></span><span>AI MODELS / FROM BASICS TO SOTA / 2026</span></div>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <h1 class="slide-display">AI Models,<br><span class="blue-text">built from first principles.</span></h1>
+      <h2 class="sub">A simple visual guide to what models are, how transformers work, what parameter counts mean, open vs closed models, and why some systems are called SOTA.</h2>
+      <div class="chip-row">
+        <div class="chip accent-blue"><span class="d"></span>Basics</div>
+        <div class="chip accent-green"><span class="d"></span>Transformers</div>
+        <div class="chip accent-coral"><span class="d"></span>Model Types</div>
+        <div class="chip accent-amber"><span class="d"></span>SOTA</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 760 760" class="hero-orbit" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#58B3FF" stop-opacity="0.35"/>
+            <stop offset="65%" stop-color="#58B3FF" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#58B3FF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="380" cy="380" r="270" fill="url(#heroHalo)"/>
+        <circle cx="380" cy="380" r="222" class="ring ring-1"/>
+        <circle cx="380" cy="380" r="160" class="ring ring-2"/>
+        <circle cx="380" cy="380" r="98" class="ring ring-3"/>
+        <g class="hero-links">
+          <line x1="380" y1="380" x2="380" y2="160"/>
+          <line x1="380" y1="380" x2="564" y2="252"/>
+          <line x1="380" y1="380" x2="590" y2="470"/>
+          <line x1="380" y1="380" x2="380" y2="600"/>
+          <line x1="380" y1="380" x2="178" y2="486"/>
+          <line x1="380" y1="380" x2="178" y2="272"/>
+        </g>
+        <g class="hero-points">
+          <circle cx="380" cy="160" r="10"/>
+          <circle cx="564" cy="252" r="10"/>
+          <circle cx="590" cy="470" r="10"/>
+          <circle cx="380" cy="600" r="10"/>
+          <circle cx="178" cy="486" r="10"/>
+          <circle cx="178" cy="272" r="10"/>
+        </g>
+        <g class="hero-core">
+          <circle cx="380" cy="380" r="48" class="core-shell"/>
+          <circle cx="380" cy="380" r="26" class="core-dot"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Introduction</span></div>
+    <span>01 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded" data-label="Roadmap">
+  <div class="eyebrow g"><span class="dot"></span><span>01 / ROADMAP</span></div>
+  <h1 class="slide-title">Start simple, then add complexity.</h1>
+  <p class="kicker">First what a model is, then how it works, then transformer basics, then model sizes, then the business landscape and advanced architectures.</p>
+
+  <div class="grid roadmap-grid">
+    <div class="card accent-blue"><div class="card-num">STEP 1</div><h3>What is a model?</h3><p>Input, learned weights, output.</p></div>
+    <div class="card accent-green"><div class="card-num">STEP 2</div><h3>What can it handle?</h3><p>Text, code, images, audio, video.</p></div>
+    <div class="card accent-coral"><div class="card-num">STEP 3</div><h3>How does it run?</h3><p>Training first, inference later.</p></div>
+    <div class="card accent-violet"><div class="card-num">STEP 4</div><h3>Why transformers?</h3><p>Attention made large language models practical.</p></div>
+    <div class="card accent-amber"><div class="card-num">STEP 5</div><h3>What do 7B and 70B mean?</h3><p>Parameter count is model capacity, not intelligence by itself.</p></div>
+    <div class="card accent-cyan"><div class="card-num">STEP 6</div><h3>Which models exist?</h3><p>Open, closed, dense, MoE, multimodal, reasoning, diffusion, and more.</p></div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Map</span></div>
+    <span>02 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded modalities-slide" data-label="What Is a Model">
+  <div class="eyebrow"><span class="dot"></span><span>02 / WHAT IS AN AI MODEL?</span></div>
+  <h1 class="slide-title">A model is a trained mathematical system that turns input patterns into useful predictions.</h1>
+  <p class="kicker">At a high level: you give it input, it uses learned weights, and it produces an output.</p>
+
+  <div class="row top-cards">
+    <div class="card accent-blue"><div class="card-num">INPUT</div><h3>It receives something</h3><p>A prompt, image, sound clip, code file, or other data.</p></div>
+    <div class="card accent-green"><div class="card-num">WEIGHTS</div><h3>It uses what it learned</h3><p>Training adjusted many internal numbers called parameters.</p></div>
+    <div class="card accent-coral"><div class="card-num">OUTPUT</div><h3>It returns a result</h3><p>An answer, prediction, image, label, embedding, or action.</p></div>
+  </div>
+
+  <div class="insight accent-cyan">
+    <span class="label">Simple example</span>
+    A chatbot predicts text. An image model predicts pixels. A speech model predicts sound or text.
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Basics</span></div>
+    <span>03 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded process-slide" data-label="Training and Inference">
+  <div class="eyebrow a"><span class="dot"></span><span>03 / TRAINING VS INFERENCE</span></div>
+  <h1 class="slide-title">Training creates the model. Inference uses the model.</h1>
+  <p class="kicker">This distinction is fundamental. Training is expensive and happens first. Inference is the day-to-day usage phase when a user asks the model to do something.</p>
+
+  <div class="row process-layout">
+    <div class="card process-card accent-green">
+      <div class="card-num">TRAINING</div>
+      <h3>Learn from many examples</h3>
+      <p>The model makes predictions, compares them with targets, measures error, then updates weights through optimization. This loop repeats many times.</p>
+      <svg viewBox="0 0 620 260" class="flow-svg" aria-hidden="true">
+        <rect x="26" y="98" width="150" height="72" rx="22" class="flow-box"/>
+        <rect x="236" y="64" width="150" height="140" rx="34" class="flow-box focus-box"/>
+        <rect x="446" y="98" width="150" height="72" rx="22" class="flow-box"/>
+        <text x="101" y="142" text-anchor="middle">Dataset</text>
+        <text x="311" y="122" text-anchor="middle">Model</text>
+        <text x="311" y="148" text-anchor="middle">weights update</text>
+        <text x="521" y="142" text-anchor="middle">Prediction</text>
+        <path d="M176 134 H236" class="trace trace-a"/>
+        <path d="M386 134 H446" class="trace trace-b"/>
+        <path d="M521 186 C521 232 311 236 311 204" class="trace trace-loop"/>
+      </svg>
+    </div>
+
+    <div class="card process-card accent-blue">
+      <div class="card-num">INFERENCE</div>
+      <h3>Answer from a new prompt</h3>
+      <p>The trained model receives a new prompt and predicts piece by piece, often token by token, until it finishes the answer.</p>
+      <svg viewBox="0 0 620 260" class="flow-svg" aria-hidden="true">
+        <rect x="26" y="98" width="150" height="72" rx="22" class="flow-box"/>
+        <rect x="236" y="64" width="150" height="140" rx="34" class="flow-box focus-box"/>
+        <rect x="446" y="98" width="150" height="72" rx="22" class="flow-box"/>
+        <text x="101" y="142" text-anchor="middle">Prompt</text>
+        <text x="311" y="122" text-anchor="middle">Trained</text>
+        <text x="311" y="148" text-anchor="middle">model</text>
+        <text x="521" y="142" text-anchor="middle">Answer</text>
+        <path d="M176 134 H236" class="trace trace-a"/>
+        <path d="M386 134 H446" class="trace trace-b"/>
+        <g class="token-burst">
+          <circle cx="460" cy="52" r="8"/>
+          <circle cx="492" cy="40" r="8"/>
+          <circle cx="524" cy="52" r="8"/>
+          <circle cx="556" cy="40" r="8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Lifecycle</span></div>
+    <span>04 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded transformer-slide" data-label="Transformers">
+  <div class="eyebrow v"><span class="dot"></span><span>04 / WHAT IS A TRANSFORMER?</span></div>
+  <h1 class="slide-title">Transformers are model architectures built around attention.</h1>
+  <p class="kicker">Attention lets the model decide which earlier parts of the input matter most for the next prediction. That is why transformers became the base of most modern large language models.</p>
+
+  <div class="row transformer-layout">
+    <div class="card transformer-card accent-blue">
+      <div class="card-num">INTUITION</div>
+      <h3>Words do not matter equally</h3>
+      <p>When the model predicts the next token, it can focus more on the most relevant earlier tokens instead of treating everything equally.</p>
+      <div class="token-line">
+        <div class="token-pill">The</div>
+        <div class="token-pill">cat</div>
+        <div class="token-pill">sat</div>
+        <div class="token-pill">on</div>
+        <div class="token-pill focus">the mat</div>
+      </div>
+    </div>
+
+    <div class="card transformer-card accent-violet">
+      <div class="card-num">ATTENTION MAP</div>
+      <h3>Relevant tokens get stronger links</h3>
+      <svg viewBox="0 0 680 300" class="attention-svg" aria-hidden="true">
+        <g class="attn-labels">
+          <text x="76" y="56">The</text>
+          <text x="188" y="56">capital</text>
+          <text x="318" y="56">of</text>
+          <text x="414" y="56">France</text>
+          <text x="560" y="56">is</text>
+          <text x="640" y="152">?</text>
+        </g>
+        <g class="attn-nodes">
+          <circle cx="76" cy="128" r="18"/>
+          <circle cx="188" cy="128" r="18"/>
+          <circle cx="318" cy="128" r="18"/>
+          <circle cx="444" cy="128" r="18"/>
+          <circle cx="560" cy="128" r="18"/>
+          <circle cx="640" cy="220" r="22" class="query-node"/>
+        </g>
+        <path d="M640 220 C612 170 582 150 560 128" class="beam beam-1"/>
+        <path d="M640 220 C590 158 520 144 444 128" class="beam beam-2"/>
+        <path d="M640 220 C560 176 464 154 318 128" class="beam beam-3 weak"/>
+        <path d="M640 220 C526 194 354 182 188 128" class="beam beam-4 weak"/>
+      </svg>
+      <p class="micro-copy">The question-mark prediction would attend most strongly to <span class="blue-text">France</span> and <span class="blue-text">is</span>.</p>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Transformer Basics</span></div>
+    <span>05 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded params-slide" data-label="Parameters">
+  <div class="eyebrow c"><span class="dot"></span><span>05 / WHAT DOES 7B OR 70B MEAN?</span></div>
+  <h1 class="slide-title">Parameter count is the number of learned weights inside the model.</h1>
+  <p class="kicker">When people say 7B, 30B, or 70B, the B means billions of parameters. More parameters usually mean more capacity to store patterns, but not automatically better quality for every task.</p>
+
+  <div class="row params-layout">
+    <div class="card accent-green">
+      <div class="card-num">PARAMETERS</div>
+      <h3>Think of them as learned knobs</h3>
+      <p>Each parameter is a numeric value adjusted during training. Together they define how the model transforms input into output.</p>
+      <div class="param-meter">
+        <div class="param-bar p7"><span>7B</span></div>
+        <div class="param-bar p30"><span>30B</span></div>
+        <div class="param-bar p70"><span>70B</span></div>
+      </div>
+    </div>
+
+    <div class="card accent-blue">
+      <div class="card-num">WHAT CHANGES?</div>
+      <h3>Bigger often means stronger, slower, and more expensive</h3>
+      <div class="mini-list">
+        <div>More capacity can improve reasoning, language quality, and broad coverage.</div>
+        <div>Larger models usually need more memory, compute, and latency budget.</div>
+        <div>Training data quality, architecture, and post-training matter as much as raw size.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight accent-violet">
+    <span class="label">Important nuance</span>
+    A well-trained 30B model can outperform a poorly trained larger model. Parameter count is only one factor.
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Model Size</span></div>
+    <span>06 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded context-slide" data-label="Context Size">
+  <div class="eyebrow a"><span class="dot"></span><span>07 / WHAT DOES CONTEXT SIZE MEAN?</span></div>
+  <h1 class="slide-title">Context size is how much information a model can keep in view at one time.</h1>
+  <p class="kicker">If a model has a `128k` context window, it can process up to about 128,000 tokens in one conversation or prompt. Tokens are pieces of text, not exactly words.</p>
+
+  <div class="row context-layout">
+    <div class="card accent-blue">
+      <div class="card-num">SIMPLE IDEA</div>
+      <h3>Bigger context means more can fit at once</h3>
+      <div class="mini-list">
+        <div>32k is roughly enough for a long report or around 80 to 100 pages of normal English text.</div>
+        <div>128k can also be thought of as many thousands of lines of code in one working context.</div>
+        <div>200k is larger again, closer to about 500 to 600 pages of normal English text.</div>
+      </div>
+    </div>
+
+    <div class="card accent-amber">
+      <div class="card-num">128K EXAMPLE</div>
+      <h3>Human-scale comparison</h3>
+      <p class="context-copy">`128k` tokens is roughly tens of thousands of words. A simple mental model is: about one long book, or a few hundred pages of text, depending on formatting and language.</p>
+      <div class="context-meter">
+        <div class="context-bar c32"><span>32k</span></div>
+        <div class="context-bar c128"><span>128k</span></div>
+        <div class="context-bar c200"><span>200k</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Context Window</span></div>
+    <span>07 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded types-slide" data-label="Common Model Types">
+  <div class="eyebrow t"><span class="dot"></span><span>08 / COMMON MODEL TYPES</span></div>
+  <h1 class="slide-title">Different model types exist because different jobs need different outputs.</h1>
+  <p class="kicker">This slide separates model purpose from architecture. Some categories describe what the model does. Others describe how the model is built.</p>
+
+  <div class="grid type-grid">
+    <div class="card type-card accent-blue"><div class="card-num">TEXT / CODE</div><h3>Language models</h3><p>Predict tokens for chat, writing, coding, planning, and agents.</p></div>
+    <div class="card type-card accent-coral"><div class="card-num">VISION</div><h3>Image models</h3><p>Classify images, detect objects, answer questions about visuals, or generate images.</p></div>
+    <div class="card type-card accent-amber"><div class="card-num">AUDIO</div><h3>Speech models</h3><p>Convert speech to text, text to speech, or reason over sound.</p></div>
+    <div class="card type-card accent-violet"><div class="card-num">VIDEO</div><h3>Video models</h3><p>Understand motion over time or generate video from prompts.</p></div>
+    <div class="card type-card accent-green"><div class="card-num">EMBEDDING</div><h3>Embedding models</h3><p>Convert data into vectors for retrieval, ranking, clustering, and search.</p></div>
+    <div class="card type-card accent-cyan"><div class="card-num">REASONING</div><h3>Reasoning models</h3><p>Spend more compute on harder problems and often perform better on multi-step tasks.</p></div>
+  </div>
+
+  <div class="motion-strip">
+    <div class="motion-node">Text flows as tokens</div>
+    <div class="motion-node">Images become patches</div>
+    <div class="motion-node">Audio becomes time frames</div>
+    <div class="motion-node">Video adds time and motion</div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Use Cases</span></div>
+    <span>08 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded reasoning-slide" data-label="Reasoning Models">
+  <div class="eyebrow t"><span class="dot"></span><span>09 / REASONING MODELS</span></div>
+  <h1 class="slide-title">Reasoning models spend more compute on harder problems.</h1>
+  <p class="kicker">A fast general model often answers immediately. A reasoning-focused model may take more internal work per request, which can improve performance on math, coding, planning, and multi-step tasks.</p>
+
+  <div class="row focus-layout">
+    <div class="card accent-cyan focus-copy-card">
+      <div class="card-num">WHAT MAKES THEM DIFFERENT</div>
+      <h3>More work per hard task</h3>
+      <div class="mini-list">
+        <div>They are designed to use more test-time compute on difficult questions.</div>
+        <div>This often helps on problems that require multiple linked steps instead of a quick response.</div>
+        <div>The tradeoff is usually more latency and sometimes more cost than a faster general-purpose model.</div>
+      </div>
+    </div>
+    <div class="card accent-cyan focus-visual-card">
+      <div class="card-num">ANIMATION</div>
+      <h3>Fast answer vs deeper reasoning</h3>
+      <svg viewBox="0 0 720 390" class="reasoning-svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="reasonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#5EE8D6" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#5EE8D6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect x="34" y="56" width="274" height="244" rx="28" class="reason-panel"/>
+        <rect x="414" y="38" width="272" height="280" rx="28" class="reason-panel reason-panel-focus"/>
+        <text x="171" y="90" text-anchor="middle" class="reason-panel-title">Fast model</text>
+        <text x="550" y="74" text-anchor="middle" class="reason-panel-title">Reasoning model</text>
+
+        <circle cx="171" cy="185" r="86" fill="url(#reasonGlow)" class="reason-halo fast-halo"/>
+        <rect x="54" y="157" width="96" height="56" rx="18" class="reason-box"/>
+        <rect x="186" y="157" width="102" height="56" rx="18" class="reason-box answer-box"/>
+        <text x="102" y="192" text-anchor="middle">Prompt</text>
+        <text x="237" y="192" text-anchor="middle">Answer</text>
+        <path d="M150 185 H186" class="reason-path fast-path"/>
+        <circle cx="164" cy="185" r="9" class="reason-dot fast-dot"/>
+        <text x="171" y="262" text-anchor="middle" class="reason-label">Direct response</text>
+
+        <circle cx="550" cy="184" r="102" fill="url(#reasonGlow)" class="reason-halo deep-halo"/>
+        <rect x="500" y="92" width="100" height="42" rx="16" class="reason-box"/>
+        <rect x="500" y="152" width="100" height="42" rx="16" class="reason-step step-1"/>
+        <rect x="500" y="206" width="100" height="42" rx="16" class="reason-step step-2"/>
+        <rect x="500" y="260" width="100" height="42" rx="16" class="reason-step step-3"/>
+        <rect x="620" y="206" width="46" height="42" rx="14" class="reason-box answer-box"/>
+        <text x="550" y="119" text-anchor="middle">Prompt</text>
+        <text x="550" y="179" text-anchor="middle">Step 1</text>
+        <text x="550" y="233" text-anchor="middle">Step 2</text>
+        <text x="550" y="287" text-anchor="middle">Step 3</text>
+        <text x="643" y="233" text-anchor="middle">Out</text>
+        <path d="M550 134 V152" class="reason-path reasoning-link-1"/>
+        <path d="M550 194 V206" class="reason-path reasoning-link-2"/>
+        <path d="M550 248 V260" class="reason-path reasoning-link-3"/>
+        <path d="M600 227 H620" class="reason-path reasoning-link-4"/>
+        <circle cx="550" cy="144" r="7" class="reason-dot reason-dot-1"/>
+        <circle cx="550" cy="198" r="7" class="reason-dot reason-dot-2"/>
+        <circle cx="550" cy="252" r="7" class="reason-dot reason-dot-3"/>
+        <circle cx="610" cy="227" r="7" class="reason-dot reason-dot-4"/>
+        <text x="550" y="344" text-anchor="middle" class="reason-label">Extra internal steps before output</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Reasoning</span></div>
+    <span>09 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded architecture-slide" data-label="Architectures">
+  <div class="eyebrow"><span class="dot"></span><span>10 / ARCHITECTURE PATTERNS</span></div>
+  <h1 class="slide-title">Architecture describes how the model is internally organized.</h1>
+  <p class="kicker">Here are common patterns you will hear about when people compare modern AI systems.</p>
+
+  <div class="grid architecture-overview-grid">
+    <div class="card accent-blue">
+      <div class="card-num">DENSE</div>
+      <h3>Dense transformer</h3>
+      <p>Most parameters are active for each token. Simple idea, common baseline.</p>
+    </div>
+    <div class="card accent-green">
+      <div class="card-num">MOE</div>
+      <h3>Mixture of Experts</h3>
+      <p>A router sends work to only some expert blocks for each token.</p>
+    </div>
+    <div class="card accent-coral">
+      <div class="card-num">DIFFUSION</div>
+      <h3>Diffusion model</h3>
+      <p>Common in image and video generation by gradually removing noise.</p>
+    </div>
+    <div class="card accent-violet">
+      <div class="card-num">ENCODER / DECODER</div>
+      <h3>Sequence choices</h3>
+      <p>Some models encode inputs, some decode outputs, and some combine both.</p>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Architecture</span></div>
+    <span>10 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded dense-slide" data-label="Dense Transformer">
+  <div class="eyebrow"><span class="dot"></span><span>11 / DENSE TRANSFORMER</span></div>
+  <h1 class="slide-title">Dense transformers use the full main network for each token.</h1>
+  <p class="kicker">This is the simplest mental model for a modern language model: each token passes through the same main stack of layers, and most of the model participates every time.</p>
+
+  <div class="row focus-layout">
+    <div class="card accent-blue focus-copy-card">
+      <div class="card-num">HOW TO THINK ABOUT IT</div>
+      <h3>One shared path</h3>
+      <div class="mini-list">
+        <div>Every token uses the same main layer path through the model.</div>
+        <div>This design is straightforward and predictable to reason about.</div>
+        <div>The tradeoff is that large dense models can be expensive because so much of the model is active each step.</div>
+      </div>
+    </div>
+    <div class="card accent-blue focus-visual-card">
+      <div class="card-num">ANIMATION</div>
+      <h3>Token through one stack</h3>
+      <svg viewBox="0 0 700 320" class="dense-svg" aria-hidden="true">
+        <rect x="30" y="130" width="130" height="62" rx="18" class="strip-box"/>
+        <rect x="232" y="48" width="110" height="224" rx="28" class="layer-box"/>
+        <rect x="382" y="48" width="110" height="224" rx="28" class="layer-box"/>
+        <rect x="532" y="48" width="110" height="224" rx="28" class="layer-box"/>
+        <text x="95" y="168" text-anchor="middle">Token</text>
+        <text x="287" y="168" text-anchor="middle">Layer 1</text>
+        <text x="437" y="168" text-anchor="middle">Layer 2</text>
+        <text x="587" y="168" text-anchor="middle">Layer 3</text>
+        <path d="M160 161 H232" class="trace trace-a dense-trace-1"/>
+        <path d="M342 161 H382" class="trace trace-b dense-trace-2"/>
+        <path d="M492 161 H532" class="trace trace-c dense-trace-3"/>
+        <circle cx="176" cy="161" r="10" class="dense-pulse dense-pulse-1"/>
+        <circle cx="360" cy="161" r="10" class="dense-pulse dense-pulse-2"/>
+        <circle cx="510" cy="161" r="10" class="dense-pulse dense-pulse-3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Dense</span></div>
+    <span>11 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded diffusion-slide" data-label="Diffusion Model">
+  <div class="eyebrow c"><span class="dot"></span><span>12 / DIFFUSION MODEL</span></div>
+  <h1 class="slide-title">Diffusion models generate by removing noise step by step.</h1>
+  <p class="kicker">A common intuition is to start from a noisy signal and repeatedly refine it until a clear image or video frame structure appears.</p>
+
+  <div class="row focus-layout">
+    <div class="card accent-coral focus-copy-card">
+      <div class="card-num">HOW TO THINK ABOUT IT</div>
+      <h3>From noise to structure</h3>
+      <div class="mini-list">
+        <div>The model learns how to reverse noise into a cleaner signal.</div>
+        <div>This is why diffusion is popular for image and video generation.</div>
+        <div>The process is iterative, so quality can be high but generation may take multiple denoising steps.</div>
+      </div>
+    </div>
+    <div class="card accent-coral focus-visual-card">
+      <div class="card-num">ANIMATION</div>
+      <h3>Denoising over time</h3>
+      <svg viewBox="0 0 700 320" class="diffusion-svg" aria-hidden="true">
+        <rect x="44" y="70" width="150" height="180" rx="24" class="noise-box noise-box-1"/>
+        <rect x="274" y="70" width="150" height="180" rx="24" class="noise-box noise-box-2"/>
+        <rect x="504" y="70" width="150" height="180" rx="24" class="noise-box noise-box-3"/>
+        <text x="119" y="284" text-anchor="middle">High noise</text>
+        <text x="349" y="284" text-anchor="middle">Cleaner</text>
+        <text x="579" y="284" text-anchor="middle">Final result</text>
+        <path d="M194 160 H274" class="trace trace-a"/>
+        <path d="M424 160 H504" class="trace trace-b"/>
+        <g class="noise-dots noise-dots-1">
+          <circle cx="82" cy="108" r="8"/><circle cx="140" cy="124" r="7"/><circle cx="100" cy="164" r="7"/><circle cx="164" cy="178" r="8"/><circle cx="126" cy="214" r="7"/>
+        </g>
+        <g class="noise-dots noise-dots-2">
+          <circle cx="312" cy="118" r="7"/><circle cx="366" cy="136" r="6"/><circle cx="336" cy="170" r="6"/><circle cx="382" cy="196" r="7"/>
+        </g>
+        <g class="noise-dots noise-dots-3">
+          <circle cx="560" cy="108" r="6"/><circle cx="608" cy="136" r="6"/><circle cx="560" cy="194" r="8"/>
+          <path d="M542 208 C564 146 602 118 622 188" class="image-stroke"/>
+          <path d="M538 204 C558 216 598 216 622 196" class="image-stroke"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Diffusion</span></div>
+    <span>12 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded moe-slide" data-label="Mixture of Experts">
+  <div class="eyebrow g"><span class="dot"></span><span>13 / MIXTURE OF EXPERTS</span></div>
+  <h1 class="slide-title">MoE models route each token to only some expert blocks.</h1>
+  <p class="kicker">Instead of using the whole model equally for every token, a router picks a subset of experts. That can improve scale efficiency without activating every parameter at once.</p>
+
+  <div class="row focus-layout">
+    <div class="card accent-green focus-copy-card">
+      <div class="card-num">HOW TO THINK ABOUT IT</div>
+      <h3>One router, many specialists</h3>
+      <div class="mini-list">
+        <div>The router decides which experts should handle a token.</div>
+        <div>Different tokens can activate different experts.</div>
+        <div>This can make very large systems more efficient than equally large dense models.</div>
+      </div>
+    </div>
+    <div class="card accent-amber focus-visual-card">
+      <div class="card-num">ANIMATION</div>
+      <h3>Router chooses experts</h3>
+      <svg viewBox="0 0 720 260" class="moe-svg" aria-hidden="true">
+        <rect x="20" y="102" width="150" height="56" rx="18" class="strip-box"/>
+        <rect x="256" y="72" width="160" height="116" rx="28" class="strip-box focus-box"/>
+        <rect x="514" y="34" width="156" height="42" rx="16" class="expert-box"/>
+        <rect x="514" y="108" width="156" height="42" rx="16" class="expert-box"/>
+        <rect x="514" y="182" width="156" height="42" rx="16" class="expert-box"/>
+        <text x="95" y="137" text-anchor="middle">Token</text>
+        <text x="336" y="137" text-anchor="middle">Router</text>
+        <text x="592" y="61" text-anchor="middle">Expert A</text>
+        <text x="592" y="135" text-anchor="middle">Expert B</text>
+        <text x="592" y="209" text-anchor="middle">Expert C</text>
+        <path d="M170 130 H256" class="trace trace-a"/>
+        <path d="M416 130 C470 108 486 61 514 55" class="trace trace-b"/>
+        <path d="M416 130 C468 130 486 130 514 129" class="trace trace-c weak"/>
+        <path d="M416 130 C470 150 486 201 514 203" class="trace trace-d"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>MoE</span></div>
+    <span>13 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded compare-slide" data-label="Open vs Closed">
+  <div class="eyebrow c"><span class="dot"></span><span>14 / OPEN VS CLOSED MODELS</span></div>
+  <h1 class="slide-title">The central difference is access, control, and who operates the system.</h1>
+  <p class="kicker">Many people say open source, but for model discussions the more accurate term is often <span class="blue-text">open-weight</span>: the trained weights may be available even if the full training pipeline is not.</p>
+
+  <div class="row compare-layout">
+    <div class="card compare-card accent-green">
+      <div class="card-num">OPEN OR OPEN-WEIGHT</div>
+      <h3>More direct control</h3>
+      <div class="mini-list">
+        <div>You can often download the model and run it on your own hardware or cloud.</div>
+        <div>You may be able to fine-tune, inspect behavior more directly, and control data locality.</div>
+        <div>Examples include Llama, Minimax, Gemma, and other open releases.</div>
+      </div>
+    </div>
+    <div class="card compare-card accent-blue">
+      <div class="card-num">CLOSED OR PROPRIETARY</div>
+      <h3>More managed convenience</h3>
+      <div class="mini-list">
+        <div>The provider controls the weights, serving stack, upgrades, and much of the safety system.</div>
+        <div>You usually use the model through a product or API instead of self-hosting it.</div>
+        <div>Examples include ChatGPT and OpenAI API models, Claude, and Gemini.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vendor-band">
+    <div class="vendor-pill accent-blue">OpenAI / GPT</div>
+    <div class="vendor-pill accent-coral">Anthropic / Claude</div>
+    <div class="vendor-pill accent-amber">Google / Gemini</div>
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>Market Landscape</span></div>
+    <span>14 / 15</span>
+  </div>
+</section>
+
+<section class="slide gridded sota-slide" data-label="SOTA">
+  <div class="eyebrow a"><span class="dot"></span><span>15 / WHAT DOES SOTA MEAN?</span></div>
+  <h1 class="slide-title">SOTA means state of the art.</h1>
+  <p class="kicker">It usually means a model is among the best reported systems on a benchmark, task, or capability at a given point in time. It does not mean best at everything forever.</p>
+
+  <div class="row sota-layout">
+    <div class="card accent-amber">
+      <div class="card-num">WHAT IT REALLY MEANS</div>
+      <h3>Best known results in context</h3>
+      <div class="mini-list">
+        <div>SOTA is tied to a task, such as coding, reasoning, vision, speech, or benchmark scores.</div>
+        <div>SOTA changes quickly as new models and evaluations appear.</div>
+        <div>A model can be SOTA on one benchmark and still be slower, more expensive, or worse on another real-world use case.</div>
+      </div>
+    </div>
+
+    <div class="card accent-violet scoreboard-card">
+      <div class="card-num">SIMPLE VISUAL</div>
+      <h3>Think leaderboard, not magic</h3>
+      <svg viewBox="0 0 620 260" class="score-svg" aria-hidden="true">
+        <line x1="62" y1="210" x2="560" y2="210" class="score-line"/>
+        <rect x="110" y="130" width="86" height="80" rx="16" class="score-bar score-bar-1"/>
+        <rect x="262" y="90" width="86" height="120" rx="16" class="score-bar score-bar-2"/>
+        <rect x="414" y="58" width="86" height="152" rx="16" class="score-bar score-bar-3"/>
+        <text x="153" y="234" text-anchor="middle">Model A</text>
+        <text x="305" y="234" text-anchor="middle">Model B</text>
+        <text x="457" y="234" text-anchor="middle">Model C</text>
+        <text x="457" y="44" text-anchor="middle" class="sota-label">SOTA now</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="insight accent-blue">
+    <span class="label">Best practice</span>
+    Choose a model for your real task, latency, price, safety, and deployment needs, not only for SOTA headlines.
+  </div>
+
+  <div class="slide-foot">
+    <div class="track"><span>AI Models</span><span class="bar"></span><span>SOTA</span></div>
+    <span>15 / 15</span>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>
